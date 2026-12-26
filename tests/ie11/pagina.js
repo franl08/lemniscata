@@ -75,7 +75,7 @@
 
     function botaoEPreVisualizacao() {
       id('latex').value = '';
-      id('palette').getElementsByTagName('button')[0].click();
+      id('palette').querySelector('[aria-label="Fra\u00e7\u00e3o"]').click();
       if (id('latex').value !== '\\frac{}{}') falhas.push('o botão da fração escreveu: ' + id('latex').value);
       esperar(function () { return id('preview').querySelector('.katex') !== null; }, function (ok) {
         if (!ok) falhas.push('sem pré-visualização');
