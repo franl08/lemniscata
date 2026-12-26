@@ -44,7 +44,8 @@ Se limpar os dados do browser, ou mudar de browser ou de computador, repita este
    simples**: botões e LaTeX, com pré-visualização por baixo.
 4. Escolha **Em linha** ou **Em destaque** e carregue em **Inserir no documento** (ou Ctrl+Enter).
 
-A equação é uma equação normal do Word: pode clicar nela e alterá-la.
+A equação é uma equação normal do Word: pode clicar nela e alterá-la. Para a usar noutro programa, carregue em
+**Copiar como imagem** (não existe no modo simples).
 As fórmulas ficam no seu computador e não são enviadas para nenhum servidor.
 
 **Se algo falhar:** feche e reabra o Word e confirme a ligação à Internet. **Para remover:** no Windows, execute o

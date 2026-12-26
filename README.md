@@ -1,73 +1,74 @@
-# lemniscata: equações para o Word
+# Lemniscata
 
-Painel lateral para escrever uma fórmula (visualmente ou em LaTeX) e inseri-la como equação nativa do Word.
+**Equações para o Word, sem dores de cabeça.** Escreva a fórmula num painel ao lado do documento e insira-a
+como uma equação do Word, que pode continuar a editar. É gratuito, não pede conta e as fórmulas não saem do
+seu computador.
 
-## Publicar
+**➜ [Instalar a Lemniscata](https://franl08.github.io/lemniscata/)**
 
-A página é publicada pelo GitHub Actions a cada push para `main`.
+<img src="docs/img/painel.png" alt="O painel da Lemniscata com a fórmula resolvente" width="340">
 
-1. Uma única vez: **Settings → Pages → Source: GitHub Actions**.
-2. No separador **Actions**, confirmar que "Publicar no GitHub Pages" terminou bem (se falhou por as
-   Pages ainda não estarem ligadas, usar **Re-run all jobs**).
-3. Enviar à outra pessoa o [guia de instalação](docs/guia-de-instalacao.pdf). Os ficheiros de que precisa
-   estão em https://franl08.github.io/lemniscata/.
+## O que faz
 
-No Windows, o instalador guarda o manifesto em `%LOCALAPPDATA%\Lemniscata` e regista-o em
-`HKCU\Software\Microsoft\Office\16.0\WEF\Developer`, o mecanismo que as ferramentas de desenvolvimento
-da Microsoft usam. Não precisa de administrador. Se não servir num computador, resta o método oficial da
-[pasta partilhada](https://learn.microsoft.com/office/dev/add-ins/testing/create-a-network-shared-folder-catalog-for-task-pane-and-content-add-ins).
+- **Editor visual:** frações, raízes, expoentes, somatórios, integrais, limites, matrizes e letras gregas.
+- **LaTeX:** pode escrever ou colar, e o editor visual acompanha.
+- **Inserir no Word:** em linha, no meio do texto, ou em destaque, numa linha própria.
+- **Copiar como imagem:** para colar em apresentações, mensagens ou onde quiser.
+- **Aviso de erros:** se a fórmula estiver incompleta, diz o que falta em vez de inserir.
 
-As atualizações seguintes chegam sozinhas, em geral poucos minutos depois do push. Só é preciso
-reenviar o manifesto se ele mudar (nome, ícones, botão ou endereço).
+## Instalar
+
+### Windows
+
+1. Descarregue o [**Instalar-Lemniscata.cmd**](https://franl08.github.io/lemniscata/Instalar-Lemniscata.cmd)
+   e faça duplo clique. Se o browser ou o Windows avisarem, escolha **Manter**, depois **Mais informações** e
+   **Executar mesmo assim**. Não precisa de ser administrador.
+2. Feche o Word, volte a abri-lo e abra um documento.
+3. **Abra os Suplementos (Add-ins) e escolha Lemniscata.** O painel não aparece sozinho.
+   - Microsoft 365: **Base** › **Suplementos**
+   - Office 2016 a 2024: **Inserir** › **Os Meus Suplementos**
+
+### Word na web e Mac
+
+Descarregue o [manifest.xml](https://franl08.github.io/lemniscata/manifest.xml) e siga o
+[guia de instalação](docs/guia-de-instalacao.pdf) (uma página).
+
+## Usar
+
+1. Clique no documento, onde quer a equação.
+2. Abra o painel da Lemniscata.
+3. Escreva a fórmula, use os botões ou cole LaTeX.
+4. Escolha **Em linha** ou **Em destaque** e carregue em **Inserir no documento** (ou Ctrl+Enter).
+
+Para mudar uma equação já inserida, clique nela: é uma equação normal do Word.
 
 ## Versões do Word
 
-| Versão | Painel | Como se abre |
-| --- | --- | --- |
-| Microsoft 365, 2021, 2024, web, Mac | editor visual | Suplementos (Add-ins); o botão no friso pode só surgir depois |
-| 2016/2019 de retalho | editor visual com o WebView2 instalado; senão, modo simples | Suplementos (Add-ins) |
-| 2016/2019 de volume | modo simples | Inserir › Os Meus Suplementos |
+Testada no Word do **Microsoft 365**. Foi feita para funcionar também na web, no Mac e no Office 2016 a 2024,
+mas essas versões ainda não foram experimentadas. No Office 2016 e 2019 pode aparecer um **modo simples**, com
+botões, LaTeX e pré-visualização, sem editor visual nem cópia como imagem.
 
-O painel deteta o motor sozinho (`taskpane.html` passa para `classico.html`), e também se pode escolher o
-modo simples numa ligação ao fundo do painel. Base: documentação da Microsoft sobre
-[webviews](https://learn.microsoft.com/office/dev/add-ins/concepts/browsers-used-by-office-web-add-ins) e
-[requirement sets](https://learn.microsoft.com/javascript/api/requirement-sets/common/add-in-commands-requirement-sets).
-O motor do IE11 é testado no GitHub Actions; nenhuma versão do Word foi testada automaticamente.
+É preciso ligação à Internet para abrir o painel.
 
-## Desenvolvimento
+## Se algo falhar
 
-Precisa de Node 22.18 ou mais recente.
+- **Não encontro a Lemniscata:** procure em "Suplementos de programador" e confirme que fechou mesmo o Word
+  depois de instalar.
+- **Aparece uma versão antiga:** feche o Word, apague o conteúdo de `%LOCALAPPDATA%\Microsoft\Office\16.0\Wef`
+  e volte a abrir.
+- **A imagem não se copia:** o painel mostra-a; clique nela com o botão direito e escolha **Copiar imagem**.
+- **Uma fórmula não é aceite:** a numeração (`\tag`), as linhas dentro de matrizes (`|`, `\hline`) e a química
+  (`\ce`) não são suportadas. As cores são ignoradas.
 
-    npm ci
-    npm run dev        # painel em http://localhost:5173/taskpane.html (sem Word não insere)
-    npm test           # conversão e validação
-    npm run build      # gera dist/ (BASE_URL define o endereço que vai no manifesto)
-    npm run test:docx  # gera tests/out/equacoes.docx para abrir no Word
-    npm run test:ui    # interface num browser com Word simulado (precisa de Playwright e do build)
+## Privacidade
 
-## Verificar no Word (critérios de aceitação)
+As fórmulas são tratadas no seu computador e não são enviadas para nenhum servidor. O painel é uma página
+alojada no GitHub Pages e carrega o Office.js da Microsoft.
 
-Nada disto foi testado num Word real. Fazer no Word na web e num Word para computador:
+## Remover
 
-- [ ] O botão "Escrever equação" aparece no separador Base e abre o painel em menos de 3 segundos.
-- [ ] Inserir a fórmula resolvente: `x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}`
-- [ ] Inserir uma matriz 3×3: botão "Matriz 3×3" em "Matrizes".
-- [ ] Inserir um integral definido: `\int_0^1 x^2\,dx=\frac{1}{3}`
-- [ ] Clicar em cada equação e alterá-la com o editor do próprio Word.
-- [ ] Gravar, fechar, reabrir: as equações mantêm-se.
-- [ ] Inserir **duas equações em linha no mesmo parágrafo** e recarregar. Há um relato de 2020 de falhas
-      no Word na web neste caso ([office-js 1448](https://github.com/OfficeDev/office-js/issues/1448)),
-      sem correção confirmada.
-- [ ] Inserir em destaque com o cursor no fim de uma linha com texto, e numa linha vazia.
-- [ ] A outra pessoa instala seguindo apenas o guia.
+No Windows, corra o [Remover-Lemniscata.cmd](https://franl08.github.io/lemniscata/Remover-Lemniscata.cmd).
 
-Como alternativa para os testes de gravação e edição, `npm run test:docx` gera um documento com todas
-as fórmulas de teste.
+---
 
-## Comportamento a conhecer
-
-- Em destaque, se a linha do cursor tiver texto, a equação vai para um parágrafo novo a seguir.
-- Em linha, numa linha vazia, acrescenta-se um espaço a seguir para o Word não a centrar.
-- Não suportado (o painel avisa): numeração `\tag`, linhas dentro de matrizes (`|`, `\hline`),
-  química `\ce`, e `\\` fora de um ambiente.
-- As cores (`\color`) são ignoradas.
+[Para quem quer mexer no código](docs/desenvolvimento.md) · [Licenças](public/licencas.txt)

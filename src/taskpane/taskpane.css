@@ -87,6 +87,11 @@ button:focus-visible { outline: 3px solid var(--accent); }
 button.primary { flex: 1; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
 button.primary:hover { background: var(--ink); border-color: var(--ink); }
 button:disabled { opacity: .55; cursor: default; }
+.wide-button { display: block; width: 100%; margin-top: 8px; border-color: var(--ink); }
+.image-fallback { margin: 10px 0 0; }
+.image-fallback img { display: block; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; }
+.image-fallback figcaption { margin-top: 6px; color: var(--muted); }
+.image-fallback a { color: var(--accent); }
 .mode-switch { margin: 16px 0 0; }
 button.link { border: 0; padding: 0; background: none; color: var(--accent); text-decoration: underline; }
 button.link:hover { background: none; }

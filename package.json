@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "katex": "^0.16.47",
+    "mathjax-full": "^3.2.2",
     "mathlive": "^0.111.4",
     "temml": "^0.14.1"
   },

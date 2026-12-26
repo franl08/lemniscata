@@ -236,6 +236,57 @@ try {
     await page.evaluate(() => window.scrollTo(0, 0));
   });
 
+  await check('copiar como imagem põe um PNG na área de transferência', async () => {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    const copy = page.getByRole('button', { name: 'Copiar como imagem' });
+    const readClipboard = () => page.evaluate(async () => {
+      const [item] = await navigator.clipboard.read();
+      const bitmap = await createImageBitmap(await item.getType('image/png'));
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const context = canvas.getContext('2d');
+      context.drawImage(bitmap, 0, 0);
+      const pixels = context.getImageData(0, 0, bitmap.width, bitmap.height).data;
+      let dark = 0;
+      for (let i = 0; i < pixels.length; i += 4) if (pixels[i] < 128) dark++;
+      return { width: bitmap.width, height: bitmap.height, corner: [...pixels.slice(0, 4)], dark };
+    });
+    for (const [name, source] of Object.entries(FORMULAS)) {
+      await reset();
+      await latex.fill(source);
+      await copy.click();
+      await page.locator('#message.success').waitFor();
+      const image = await readClipboard();
+      assert.deepEqual(image.corner, [255, 255, 255, 255], name);
+      assert.ok(image.dark > 50, `${name}: imagem em branco`);
+    }
+    // As letras acentuadas não podem abrir espaços no meio da palavra.
+    const widths = [];
+    for (const word of ['area', 'área']) {
+      await reset();
+      await latex.fill(`\\text{${word}}`);
+      await copy.click();
+      await page.locator('#message.success').waitFor();
+      widths.push((await readClipboard()).width);
+    }
+    assert.ok(Math.abs(widths[0] - widths[1]) <= 6, `larguras ${widths}`);
+    await reset();
+    await latex.fill('\\frac{1}{');
+    await copy.click();
+    assert.match(await message.getAttribute('class'), /error/);
+  });
+
+  await check('se não der para copiar, mostra a imagem para guardar', async () => {
+    await reset();
+    await page.evaluate(() => { navigator.clipboard.write = async () => { throw new DOMException('não', 'NotAllowedError'); }; });
+    await latex.fill(FORMULAS.resolvente);
+    await page.getByRole('button', { name: 'Copiar como imagem' }).click();
+    await page.locator('#image-fallback').waitFor();
+    assert.ok(await page.locator('#image-preview').evaluate((i) => i.naturalWidth > 100));
+    assert.match(await page.locator('#image-download').getAttribute('href'), /^data:image\/png/);
+    await latex.fill('x');
+    assert.equal(await page.locator('#image-fallback').isVisible(), false);
+  });
+
   await check('modo simples: escolhe-se, insere o mesmo XML e volta-se atrás', async () => {
     await reset();
     await page.getByRole('button', { name: 'Usar o modo simples' }).click();

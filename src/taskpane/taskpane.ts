@@ -56,16 +56,23 @@ function scheduleValidation(): void {
 }
 
 visual.addEventListener('input', () => {
+  hideImage();
   latex.value = visual.getValue('latex-expanded');
   scheduleValidation();
 });
 
 latex.addEventListener('input', () => {
+  hideImage();
   visual.setValue(latex.value, { silenceNotifications: true });
   scheduleValidation();
 });
 
+function hideImage(): void {
+  $('image-fallback').hidden = true;
+}
+
 function clearEditors(): void {
+  hideImage();
   window.clearTimeout(validationTimer);
   latex.value = '';
   visual.setValue('', { silenceNotifications: true });
@@ -77,6 +84,7 @@ function press(key: Key): void {
   visual.focus();
   if (key.command) visual.executeCommand(key.command);
   else visual.insert(key.insert!, { selectionMode: 'placeholder' });
+  hideImage();
   latex.value = visual.getValue('latex-expanded');
   scheduleValidation();
 }
@@ -159,6 +167,45 @@ document.addEventListener(
   },
   { capture: true },
 );
+
+// ── Copiar como imagem ──
+
+async function copyImage(): Promise<void> {
+  window.clearTimeout(validationTimer);
+  hideImage();
+  const display = isDisplay();
+  const source = latex.value;
+  const result = convertLatex(source, display, parseXml);
+  if (!result.ok) return show(result.message, 'error');
+
+  show('A preparar a imagem…');
+  // O desenho só é descarregado quando é preciso.
+  const png = import('./image.ts').then((module) => module.latexToPng(source, display));
+  try {
+    // A área de transferência tem de ser pedida já, no próprio clique: a imagem segue como promessa.
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+    show('Imagem copiada. Cole-a onde quiser.', 'success');
+  } catch (error) {
+    console.warn(error);
+    try {
+      const url = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = () => reject(reader.error);
+        void png.then((blob) => reader.readAsDataURL(blob), reject);
+      });
+      $<HTMLImageElement>('image-preview').src = url;
+      $<HTMLAnchorElement>('image-download').href = url;
+      $('image-fallback').hidden = false;
+      show('');
+    } catch (failure) {
+      console.error(failure);
+      show('Não foi possível criar a imagem desta fórmula.', 'error');
+    }
+  }
+}
+
+$('copy-image').addEventListener('click', () => void copyImage());
 
 // ── Office ──
 

@@ -8,7 +8,7 @@ export type ParseXml = (source: string) => XmlNode;
 export type Conversion = { ok: true; omml: string; mathml: string } | { ok: false; message: string };
 
 /** Comandos próprios do MathLive que o Temml não conhece. */
-const MATHLIVE_MACROS: Record<string, string> = {
+export const MATHLIVE_MACROS: Record<string, string> = {
   '\\differentialD': '\\mathrm{d}',
   '\\capitalDifferentialD': '\\mathrm{D}',
   '\\exponentialE': '\\mathrm{e}',
@@ -59,9 +59,14 @@ function describeParseError(message: string): string {
   return `A fórmula tem um erro de sintaxe. Detalhe: ${detail}`;
 }
 
-export function convertLatex(latex: string, display: boolean, parseXml: ParseXml): Conversion {
+/** O LaTeX tal como é convertido: sem delimitadores e sem as particularidades do MathLive. */
+export function normalizeLatex(latex: string): string {
   // O MathLive reescreve "\middle|" como "\middle{|}", que o Temml não aceita.
-  const source = stripDelimiters(latex).replace(/\\middle\{(\\[A-Za-z]+|\\.|[^{}\\])\}/g, '\\middle$1 ');
+  return stripDelimiters(latex).replace(/\\middle\{(\\[A-Za-z]+|\\.|[^{}\\])\}/g, '\\middle$1 ');
+}
+
+export function convertLatex(latex: string, display: boolean, parseXml: ParseXml): Conversion {
+  const source = normalizeLatex(latex);
   const fail = (message: string): Conversion => ({ ok: false, message });
 
   if (!source) return fail('Escreva uma fórmula.');
