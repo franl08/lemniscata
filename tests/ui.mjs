@@ -66,6 +66,14 @@ try {
   console.log(`carregamento local: ${Date.now() - started} ms`);
   mkdirSync(new URL('out/', import.meta.url), { recursive: true });
 
+  await check('o endereço base tem uma página e as suas ligações existem', async () => {
+    const home = await browser.newPage();
+    assert.equal((await home.goto(base)).status(), 200);
+    const links = await home.$$eval('a', (all) => all.map((a) => a.href));
+    for (const link of links.filter((l) => l.startsWith(base))) assert.equal((await fetch(link)).status, 200, link);
+    await home.close();
+  });
+
   await check('LaTeX escrito aparece no editor visual', async () => {
     await latex.fill(FORMULAS.resolvente);
     assert.match(await visualValue(), /\\frac/);
