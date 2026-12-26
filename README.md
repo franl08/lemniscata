@@ -1,1 +1,54 @@
-# lemniscata
+# lemniscata: equações para o Word
+
+Painel lateral para escrever uma fórmula (visualmente ou em LaTeX) e inseri-la como equação nativa do Word.
+
+## Publicar
+
+A página é publicada pelo GitHub Actions a cada push para `main`.
+
+1. Uma única vez: **Settings → Pages → Source: GitHub Actions**.
+2. No separador **Actions**, confirmar que "Publicar no GitHub Pages" terminou bem (se falhou por as
+   Pages ainda não estarem ligadas, usar **Re-run all jobs**).
+3. Descarregar [manifest.xml](https://franl08.github.io/lemniscata/manifest.xml).
+4. Enviar à outra pessoa esse `manifest.xml` e o [guia de instalação](docs/guia-de-instalacao.pdf).
+
+As atualizações seguintes chegam sozinhas, em geral poucos minutos depois do push. Só é preciso
+reenviar o manifesto se ele mudar (nome, ícones, botão ou endereço).
+
+## Desenvolvimento
+
+Precisa de Node 22.18 ou mais recente.
+
+    npm ci
+    npm run dev        # painel em http://localhost:5173/taskpane.html (sem Word não insere)
+    npm test           # conversão e validação
+    npm run build      # gera dist/ (BASE_URL define o endereço que vai no manifesto)
+    npm run test:docx  # gera tests/out/equacoes.docx para abrir no Word
+    npm run test:ui    # interface num browser com Word simulado (precisa de Playwright e do build)
+
+## Verificar no Word (critérios de aceitação)
+
+Nada disto foi testado num Word real. Fazer no Word na web e num Word para computador:
+
+- [ ] O botão "Escrever equação" aparece no separador Base e abre o painel em menos de 3 segundos.
+- [ ] Inserir a fórmula resolvente: `x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}`
+- [ ] Inserir uma matriz 3×3: botão "Matriz 3×3" em "Matrizes".
+- [ ] Inserir um integral definido: `\int_0^1 x^2\,dx=\frac{1}{3}`
+- [ ] Clicar em cada equação e alterá-la com o editor do próprio Word.
+- [ ] Gravar, fechar, reabrir: as equações mantêm-se.
+- [ ] Inserir **duas equações em linha no mesmo parágrafo** e recarregar. Há um relato de 2020 de falhas
+      no Word na web neste caso ([office-js 1448](https://github.com/OfficeDev/office-js/issues/1448)),
+      sem correção confirmada.
+- [ ] Inserir em destaque com o cursor no fim de uma linha com texto, e numa linha vazia.
+- [ ] A outra pessoa instala seguindo apenas o guia.
+
+Como alternativa para os testes de gravação e edição, `npm run test:docx` gera um documento com todas
+as fórmulas de teste.
+
+## Comportamento a conhecer
+
+- Em destaque, se a linha do cursor tiver texto, a equação vai para um parágrafo novo a seguir.
+- Em linha, numa linha vazia, acrescenta-se um espaço a seguir para o Word não a centrar.
+- Não suportado (o painel avisa): numeração `\tag`, linhas dentro de matrizes (`|`, `\hline`),
+  química `\ce`, e `\\` fora de um ambiente.
+- As cores (`\color`) são ignoradas.

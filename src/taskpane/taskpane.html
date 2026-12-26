@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equações</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="./taskpane.css">
+</head>
+<body>
+  <main>
+    <p id="host-notice" class="notice" hidden></p>
+
+    <label class="label" for="visual">Fórmula</label>
+    <math-field id="visual" aria-label="Editor visual da fórmula"></math-field>
+
+    <div id="palette" class="palette"></div>
+
+    <label class="label" for="latex">LaTeX</label>
+    <textarea id="latex" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off"
+      placeholder="Escreva ou cole LaTeX, por exemplo \frac{a}{b}"></textarea>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <fieldset class="options">
+      <legend class="label">Inserir</legend>
+      <label><input type="radio" name="mode" value="inline" checked> Em linha</label>
+      <label><input type="radio" name="mode" value="display"> Em destaque</label>
+      <label class="wide"><input type="checkbox" id="clear-after" checked> Limpar o editor depois de inserir</label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" id="insert" class="primary" title="Ctrl+Enter">Inserir no documento</button>
+      <button type="button" id="clear">Limpar</button>
+    </div>
+  </main>
+  <script type="module" src="./taskpane.ts"></script>
+</body>
+</html>
