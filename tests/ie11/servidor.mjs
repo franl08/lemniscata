@@ -24,6 +24,10 @@ const script = `window.CASOS = ${JSON.stringify(cases)};\n` + readFileSync(new U
 
 createServer((request, response) => {
   const path = new URL(request.url, 'http://localhost').pathname.slice(1);
+  if (path === 'registo') {
+    console.log('[pagina]', decodeURIComponent(request.url.split('?')[1] ?? ''));
+    return response.writeHead(204).end();
+  }
   if (path === 'teste.js') return response.writeHead(200, { 'content-type': types.js }).end(script);
   const file = new URL(path, root);
   if (!path || !existsSync(file)) return response.writeHead(404).end();

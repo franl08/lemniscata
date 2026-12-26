@@ -1,7 +1,18 @@
 /* Corre dentro do Internet Explorer 11: só JavaScript antigo. */
 (function () {
   var erros = [];
-  window.onerror = function (mensagem, ficheiro, linha) { erros.push(mensagem + ' @ ' + ficheiro + ':' + linha); };
+  // Cada passo aparece na saída do servidor, para se saber onde parou.
+  function registar(texto) {
+    var pedido = new XMLHttpRequest();
+    pedido.open('GET', '/registo?' + encodeURIComponent(texto), false);
+    pedido.send();
+  }
+  window.onerror = function (mensagem, ficheiro, linha, coluna) {
+    var texto = mensagem + ' @ ' + ficheiro + ':' + linha + ':' + coluna;
+    erros.push(texto);
+    registar(texto);
+  };
+  registar('pagina aberta; modo ' + document.documentMode);
 
   var chamadas = [];
   function intervalo() {
@@ -29,6 +40,7 @@
 
   window.onload = function () {
     var falhas = [];
+    registar('carregada; botoes: ' + (id('palette') ? id('palette').getElementsByTagName('button').length : 'sem paleta'));
     if (!id('palette') || !id('palette').getElementsByTagName('button').length) return terminar(['o painel simples não arrancou']);
     var i = 0;
 
@@ -41,6 +53,7 @@
     function proximo() {
       if (i >= window.CASOS.length) return erroNaoInsere();
       var caso = window.CASOS[i++];
+      registar('caso ' + i + ' ' + caso.name);
       chamadas = [];
       id('mode-display').checked = caso.display;
       id('latex').value = caso.latex;
