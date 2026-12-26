@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | 1 | Conversão para OMML e validação (RF4, RF5) | feito e testado sem Word |
 | 2 | Painel, editor visual, LaTeX, botão no friso (RF1–RF3) | feito e testado com um Word simulado |
-| 3 | Publicação e guia de instalação | preparado; falta publicar |
+| 3 | Publicação e guia de instalação | publicado em https://franl08.github.io/lemniscata/ |
 | 4 | Testes no Word real (critérios de aceitação) | **por fazer** |
 | 5 | Favoritos (RF7); editar equação selecionada (RF8) | por fazer |
 
