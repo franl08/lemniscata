@@ -19,6 +19,6 @@ function generate(template, output) {
 }
 
 generate('manifest.template.xml', 'manifest.xml');
-generate('instalar.template.cmd', 'instalar-equacoes.cmd');
-generate('desinstalar.template.cmd', 'desinstalar-equacoes.cmd');
+generate('instalar.template.cmd', 'Instalar-Lemniscata.cmd');
+generate('desinstalar.template.cmd', 'Remover-Lemniscata.cmd');
 console.log('manifesto e instaladores gerados para ' + base);

@@ -9,7 +9,7 @@ Siga os passos do **seu** Word (só um dos três). Os ficheiros estão em
 
 ## Word para Windows
 
-1. Descarregue o **instalar-equacoes.cmd** (ou use o ficheiro que recebeu). Se o browser o bloquear, escolha **Manter**.
+1. Descarregue o **Instalar-Lemniscata.cmd** (ou use o ficheiro que recebeu). Se o browser o bloquear, escolha **Manter**.
 2. Faça duplo clique no ficheiro. Se o Windows mostrar um aviso, escolha **Executar**
    (ou **Mais informações** › **Executar mesmo assim**).
 3. Feche o Word, se estiver aberto, volte a abri-lo e abra um documento.
@@ -48,5 +48,5 @@ A equação é uma equação normal do Word: pode clicar nela e alterá-la.
 As fórmulas ficam no seu computador e não são enviadas para nenhum servidor.
 
 **Se algo falhar:** feche e reabra o Word e confirme a ligação à Internet. **Para remover:** no Windows, execute o
-**desinstalar-equacoes.cmd** (se o botão continuar, apague o conteúdo de `%LOCALAPPDATA%\Microsoft\Office\16.0\Wef`);
+**Remover-Lemniscata.cmd** (se o botão continuar, apague o conteúdo de `%LOCALAPPDATA%\Microsoft\Office\16.0\Wef`);
 no Mac, apague o ficheiro da pasta **wef**; na web, limpe os dados do browser.

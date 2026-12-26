@@ -71,13 +71,13 @@ jobs:
         run: |
           $ficheiro = "$env:LOCALAPPDATA\Lemniscata\manifest.xml"
           $chave = 'HKCU:\Software\Microsoft\Office\16.0\WEF\Developer'
-          cmd /c "dist\instalar-equacoes.cmd < nul"
+          cmd /c "dist\Instalar-Lemniscata.cmd < nul"
           if ($LASTEXITCODE -ne 0) { throw 'a instalacao falhou' }
           $id = ([xml](Get-Content $ficheiro -Raw -Encoding utf8)).OfficeApp.Id
           $registado = (Get-ItemProperty $chave).$id
           if ($registado -ne $ficheiro) { throw "registo errado: $registado" }
           Write-Output "registado: $id -> $registado"
-          cmd /c "dist\desinstalar-equacoes.cmd < nul"
+          cmd /c "dist\Remover-Lemniscata.cmd < nul"
           if ((Get-ItemProperty $chave).$id) { throw 'o registo nao foi removido' }
           if (Test-Path "$env:LOCALAPPDATA\Lemniscata") { throw 'a pasta nao foi removida' }
           Write-Output 'desinstalado'

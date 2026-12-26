@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Equações para Word
+title Lemniscata - Equações para Word
 setlocal
 set "PASTA=%LOCALAPPDATA%\Lemniscata"
 set "CHAVE=HKCU\Software\Microsoft\Office\16.0\WEF\Developer"
