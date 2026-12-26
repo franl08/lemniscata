@@ -74,10 +74,18 @@ function press(key: Key): void {
 }
 
 for (const group of GROUPS) {
-  const title = document.createElement('div');
+  // Sem <details>, que o IE11 não tem: o título abre e fecha o grupo.
+  const title = document.createElement('button');
+  title.type = 'button';
   title.className = 'group-title';
-  title.textContent = group.title;
   const keys = document.createElement('div');
+  const setOpen = (open: boolean): void => {
+    keys.style.display = open ? '' : 'none';
+    title.textContent = `${open ? '▼' : '►'} ${group.title}`;
+    title.setAttribute('aria-expanded', String(open));
+  };
+  setOpen(!!group.open);
+  title.addEventListener('click', () => setOpen(keys.style.display === 'none'));
   for (const key of group.keys) {
     if (!key.insert) continue; // juntar e apagar linhas só existe no editor visual
     const button = document.createElement('button');

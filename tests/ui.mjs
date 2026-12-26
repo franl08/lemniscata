@@ -249,6 +249,9 @@ try {
       const expected = buildPackage(convertLatex(source, false, parseXml).omml, { display: false, trailingSpace: true });
       assert.equal((await calls())[0].ooxml, expected, name);
     }
+    assert.equal(await page.getByRole('button', { name: 'alpha', exact: true }).isVisible(), false);
+    await page.getByRole('button', { name: 'Letras gregas' }).click();
+    assert.equal(await page.getByRole('button', { name: 'alpha', exact: true }).isVisible(), true);
     await latex.fill('');
     await page.getByRole('button', { name: 'Fração' }).click();
     await page.keyboard.type('a');

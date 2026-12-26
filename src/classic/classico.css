@@ -4,7 +4,7 @@ body { margin: 0; font-family: "Segoe UI", sans-serif; font-size: 14px; color: #
 .label { display: block; font-weight: 600; margin: 0 0 4px; }
 textarea { box-sizing: border-box; width: 100%; padding: 8px; font: 13px/1.4 Consolas, monospace; border: 1px solid #c8c6c4; }
 #palette { margin: 8px 0 12px; }
-.group-title { margin: 8px 0 4px; color: #605e5c; }
+.group-title { display: block; width: 100%; margin: 2px 0 4px; padding: 5px 0; text-align: left; border: 0; border-bottom: 1px solid #edebe9; color: #605e5c; }
 button { font: inherit; color: inherit; background: #fff; border: 1px solid #c8c6c4; padding: 7px 14px; cursor: pointer; }
 button:hover { background: #f3f2f1; }
 #palette button { min-width: 46px; height: 46px; margin: 0 4px 4px 0; padding: 2px 8px; vertical-align: top; }
