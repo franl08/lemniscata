@@ -23,11 +23,11 @@
 
     <p id="message" class="message" role="status" aria-live="polite"></p>
 
-    <p class="options">
-      <label><input type="radio" name="mode" value="inline" checked> Em linha</label>
-      <label><input type="radio" name="mode" id="mode-display" value="display"> Em destaque</label>
+    <div class="options">
+      <label class="choice"><input type="radio" name="mode" value="inline" checked><span>Em linha</span></label><!--
+      --><label class="choice"><input type="radio" name="mode" id="mode-display" value="display"><span>Em destaque</span></label>
       <label class="wide"><input type="checkbox" id="clear-after" checked> Limpar depois de inserir</label>
-    </p>
+    </div>
 
     <p>
       <button type="button" id="insert" class="primary">Inserir no documento</button>

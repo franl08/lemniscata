@@ -24,8 +24,8 @@ reenviar o manifesto se ele mudar (nome, ícones, botão ou endereço).
 
 | Versão | Painel | Como se abre |
 | --- | --- | --- |
-| Microsoft 365, 2021, 2024, web, Mac | editor visual | botão no friso |
-| 2016/2019 de retalho | editor visual com o WebView2 instalado; senão, modo simples | botão no friso |
+| Microsoft 365, 2021, 2024, web, Mac | editor visual | Suplementos (Add-ins); o botão no friso pode só surgir depois |
+| 2016/2019 de retalho | editor visual com o WebView2 instalado; senão, modo simples | Suplementos (Add-ins) |
 | 2016/2019 de volume | modo simples | Inserir › Os Meus Suplementos |
 
 O painel deteta o motor sozinho (`taskpane.html` passa para `classico.html`), e também se pode escolher o

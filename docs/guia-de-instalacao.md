@@ -12,10 +12,12 @@ Siga os passos do **seu** Word (só um dos três). Os ficheiros estão em
 1. Descarregue o **instalar-equacoes.cmd** (ou use o ficheiro que recebeu). Se o browser o bloquear, escolha **Manter**.
 2. Faça duplo clique no ficheiro. Se o Windows mostrar um aviso, escolha **Executar**
    (ou **Mais informações** › **Executar mesmo assim**).
-3. Feche o Word, se estiver aberto, e volte a abri-lo.
+3. Feche o Word, se estiver aberto, volte a abri-lo e abra um documento.
+4. **Abra os Suplementos (Add-ins) e escolha Equações.** O painel não aparece sozinho.
+    - Microsoft 365: separador **Base** › **Suplementos** › **Equações**.
+    - Office 2016 a 2024: separador **Inserir** › **Os Meus Suplementos** › **Equações**.
 
-**Se o botão Escrever equação não aparecer** (normal no Office 2016 e 2019 de empresas e escolas), abra o painel em
-**Inserir** › **Os Meus Suplementos** › **Equações** (pode estar em "Suplementos de programador").
+Se não vir **Equações**, procure em "Suplementos de programador".
 
 ## Word na web
 
@@ -36,7 +38,8 @@ Se limpar os dados do browser, ou mudar de browser ou de computador, repita este
 ## Como usar
 
 1. Clique no documento, onde quer a equação.
-2. Separador **Base** › **Escrever equação**.
+2. Abra o painel nos **Suplementos** (como no passo da instalação) ou, se já aparecer, no botão
+   **Escrever equação** do separador **Base**.
 3. Escreva a fórmula no editor, use os botões, ou cole LaTeX. Em versões antigas do Office aparece o **modo
    simples**: botões e LaTeX, com pré-visualização por baixo.
 4. Escolha **Em linha** ou **Em destaque** e carregue em **Inserir no documento** (ou Ctrl+Enter).

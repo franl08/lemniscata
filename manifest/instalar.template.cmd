@@ -23,7 +23,14 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo  Pronto. Feche o Word, se estiver aberto, e volte a abri-lo.
-echo  O botão "Escrever equação" fica no separador Base.
+echo  Instalado. FALTA UM PASSO, dentro do Word:
+echo.
+echo    1. Feche o Word, se estiver aberto, volte a abri-lo e abra um documento.
+echo    2. Vá aos Suplementos (Add-ins) e escolha "Equações":
+echo         Microsoft 365 ........ separador Base, botão Suplementos
+echo         Office 2016 a 2024 ... separador Inserir, Os Meus Suplementos
+echo.
+echo  O painel não aparece sozinho. Se não vir "Equações", procure em
+echo  "Suplementos de programador".
 echo.
 pause

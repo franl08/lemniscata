@@ -6,23 +6,135 @@
   <title>Equações para Word</title>
   <link rel="icon" href="assets/icon-32.png">
   <style>
-    body { font: 16px/1.5 "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; color: #201f1e; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; }
-    a { color: #185abd; }
+    /* Computer Modern, o tipo de letra do LaTeX: os ficheiros já vêm com o KaTeX do painel. */
+    @font-face { font-family: CM; font-weight: 700; src: url(katex/fonts/KaTeX_Main-Bold.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: CM; font-weight: 400; src: url(katex/fonts/KaTeX_Main-Regular.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: CMI; src: url(katex/fonts/KaTeX_Math-Italic.woff2) format("woff2"); font-display: swap; }
+    :root { --tinta: #14224a; --azul: #2a4bd0; --linha: #e2e9fb; --margem: #e0526a; --marcador: #ffe45c; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--tinta); font: 17px/1.55 "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff linear-gradient(var(--linha) 1px, transparent 1px) 0 0 / 24px 24px;
+      background-image: linear-gradient(var(--linha) 1px, transparent 1px), linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+    }
+    .folha { max-width: 44rem; margin: 0 auto; padding: 48px 20px 64px; }
+    @media (min-width: 52rem) {
+      .folha { padding-left: 48px; border-left: 2px solid var(--margem); margin-top: 0; min-height: 100vh; }
+    }
+    h1, h2 { font-family: CM, Georgia, serif; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.5rem, 8vw, 4.25rem); margin: 0 0 16px; }
+    h2 { font-size: 1.9rem; margin: 64px 0 20px; }
+    p { margin: 0 0 12px; max-width: 34rem; }
+    a { color: var(--azul); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+    .curva { margin: 28px 0 32px; }
+    .curva svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .curva .eixo { stroke: #9aa8d6; stroke-width: .8; }
+    .curva .traco { fill: none; stroke: var(--azul); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; animation: traco 2.4s ease-in-out both; }
+    .curva circle { fill: var(--margem); }
+    @keyframes traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .curva .traco { animation: none; } }
+    .curva figcaption { text-align: right; font: 1.15rem CM, Georgia, serif; }
+    .curva var { font-family: CMI, Georgia, serif; }
+    .curva sup { font-size: .7em; line-height: 0; }
+
+    .descarregar {
+      display: inline-block; background: var(--tinta); color: #fff; text-decoration: none; font-weight: 600;
+      padding: 16px 28px; border-radius: 12px; box-shadow: 5px 5px 0 var(--marcador);
+    }
+    .descarregar:hover { background: var(--azul); }
+    .versoes { margin-top: 18px; font-size: .9rem; color: #46557f; }
+
+    ol.passos { list-style: none; padding: 0; margin: 0; counter-reset: passo; }
+    ol.passos > li { counter-increment: passo; position: relative; padding: 0 0 22px 52px; }
+    ol.passos > li::before {
+      content: counter(passo); position: absolute; left: 0; top: -3px; width: 34px; height: 34px;
+      display: grid; place-items: center; border: 2px solid var(--tinta); border-radius: 50%;
+      background: #fff; font: 700 1.05rem CM, Georgia, serif;
+    }
+    ol.passos strong { display: block; }
+    mark { background: linear-gradient(transparent 12%, var(--marcador) 12% 92%, transparent 92%); color: inherit; padding: 0 4px; }
+    li.chave::before { background: var(--marcador); }
+
+    .onde { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 16px; margin-top: 12px; }
+    figure { margin: 0; }
+    .onde figcaption { font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+    .word { background: #fff; border: 1.5px solid var(--tinta); border-radius: 10px; overflow: hidden; font-size: .82rem; }
+    .tabs { display: flex; gap: 14px; padding: 8px 12px 0; background: #185abd; color: #fff; }
+    .tab { padding-bottom: 6px; }
+    .tab.on { background: #fff; color: var(--tinta); font-weight: 600; margin: 0 -8px; padding: 0 8px 6px; border-radius: 6px 6px 0 0; }
+    .ribbon { display: flex; align-items: center; gap: 10px; padding: 14px 12px; border-bottom: 1px solid #dde3f3; }
+    .ribbon b { background: var(--marcador); padding: 2px 8px; border-radius: 4px; }
+    .addins { display: grid; grid-template-columns: 9px 9px; gap: 3px; }
+    .addins i { width: 9px; height: 9px; background: #185abd; border-radius: 2px; }
+    .addins i:nth-child(2) { transform: translate(2px, -2px) rotate(12deg); background: var(--margem); }
+    .list { display: flex; align-items: center; gap: 8px; margin: 10px 12px 12px; padding: 8px 10px; border: 2px solid var(--azul); border-radius: 6px; font-weight: 600; }
+
+    footer { margin-top: 64px; padding-top: 20px; border-top: 2px solid var(--tinta); font-size: .9rem; }
+    footer a { display: inline-block; margin-right: 20px; }
   </style>
 </head>
 <body>
-  <h1>Equações para Word</h1>
-  <p>Suplemento para escrever uma fórmula num painel lateral e inseri-la no Word como equação editável.</p>
-  <h2>Windows</h2>
-  <p><a href="instalar-equacoes.cmd" download><strong>Descarregar o instalador</strong></a>, abri-lo com um duplo clique
-     e voltar a abrir o Word.</p>
-  <p><a href="desinstalar-equacoes.cmd" download>Desinstalador</a></p>
-  <h2>Word na web e Mac</h2>
-  <ul>
-    <li><a href="manifest.xml" download>Descarregar o manifest.xml</a></li>
-    <li><a href="https://github.com/franl08/lemniscata/blob/main/docs/guia-de-instalacao.pdf">Guia de instalação (PDF)</a></li>
-    <li><a href="taskpane.html">Ver o painel no browser</a> (sem o Word não insere)</li>
-  </ul>
-  <p><a href="licencas.txt">Licenças dos componentes usados</a></p>
+  <main class="folha">
+    <h1>Equações para Word</h1>
+    <p>Escreva a fórmula num painel ao lado do documento e insira-a como uma equação do Word, que pode continuar a editar.</p>
+
+    <figure class="curva">
+      <svg viewBox="-170 -66 340 132" role="img" aria-label="A lemniscata de Bernoulli, uma curva em forma de oito deitado">
+        <line class="eixo" x1="-170" y1="0" x2="170" y2="0"/>
+        <line class="eixo" x1="0" y1="-66" x2="0" y2="66"/>
+        <path class="traco" pathLength="1" d="M0.0 -0.0 L-2.4 2.4 L-4.7 4.7 L-7.1 7.1 L-9.5 9.4 L-11.9 11.7 L-14.3 14.1 L-16.8 16.4 L-19.2 18.6 L-21.8 20.9 L-24.3 23.1 L-27.0 25.4 L-29.6 27.5 L-32.3 29.7 L-35.1 31.8 L-38.0 33.8 L-40.9 35.8 L-43.9 37.8 L-46.9 39.6 L-50.1 41.4 L-53.3 43.1 L-56.6 44.7 L-60.0 46.2 L-63.5 47.6 L-67.1 48.9 L-70.7 50.0 L-74.5 51.0 L-78.3 51.8 L-82.2 52.4 L-86.2 52.8 L-90.2 53.0 L-94.3 53.0 L-98.4 52.7 L-102.5 52.2 L-106.7 51.4 L-110.8 50.3 L-114.9 48.9 L-118.9 47.2 L-122.8 45.2 L-126.6 42.9 L-130.2 40.2 L-133.6 37.3 L-136.8 34.0 L-139.7 30.5 L-142.3 26.7 L-144.6 22.6 L-146.5 18.4 L-148.0 13.9 L-149.1 9.4 L-149.8 4.7 L-150.0 0.0 L-149.8 -4.7 L-149.1 -9.4 L-148.0 -13.9 L-146.5 -18.4 L-144.6 -22.6 L-142.3 -26.7 L-139.7 -30.5 L-136.8 -34.0 L-133.6 -37.3 L-130.2 -40.2 L-126.6 -42.9 L-122.8 -45.2 L-118.9 -47.2 L-114.9 -48.9 L-110.8 -50.3 L-106.7 -51.4 L-102.5 -52.2 L-98.4 -52.7 L-94.3 -53.0 L-90.2 -53.0 L-86.2 -52.8 L-82.2 -52.4 L-78.3 -51.8 L-74.5 -51.0 L-70.7 -50.0 L-67.1 -48.9 L-63.5 -47.6 L-60.0 -46.2 L-56.6 -44.7 L-53.3 -43.1 L-50.1 -41.4 L-46.9 -39.6 L-43.9 -37.8 L-40.9 -35.8 L-38.0 -33.8 L-35.1 -31.8 L-32.3 -29.7 L-29.6 -27.5 L-27.0 -25.4 L-24.3 -23.1 L-21.8 -20.9 L-19.2 -18.6 L-16.8 -16.4 L-14.3 -14.1 L-11.9 -11.7 L-9.5 -9.4 L-7.1 -7.1 L-4.7 -4.7 L-2.4 -2.4 L-0.0 -0.0 L2.4 2.4 L4.7 4.7 L7.1 7.1 L9.5 9.4 L11.9 11.7 L14.3 14.1 L16.8 16.4 L19.2 18.6 L21.8 20.9 L24.3 23.1 L27.0 25.4 L29.6 27.5 L32.3 29.7 L35.1 31.8 L38.0 33.8 L40.9 35.8 L43.9 37.8 L46.9 39.6 L50.1 41.4 L53.3 43.1 L56.6 44.7 L60.0 46.2 L63.5 47.6 L67.1 48.9 L70.7 50.0 L74.5 51.0 L78.3 51.8 L82.2 52.4 L86.2 52.8 L90.2 53.0 L94.3 53.0 L98.4 52.7 L102.5 52.2 L106.7 51.4 L110.8 50.3 L114.9 48.9 L118.9 47.2 L122.8 45.2 L126.6 42.9 L130.2 40.2 L133.6 37.3 L136.8 34.0 L139.7 30.5 L142.3 26.7 L144.6 22.6 L146.5 18.4 L148.0 13.9 L149.1 9.4 L149.8 4.7 L150.0 0.0 L149.8 -4.7 L149.1 -9.4 L148.0 -13.9 L146.5 -18.4 L144.6 -22.6 L142.3 -26.7 L139.7 -30.5 L136.8 -34.0 L133.6 -37.3 L130.2 -40.2 L126.6 -42.9 L122.8 -45.2 L118.9 -47.2 L114.9 -48.9 L110.8 -50.3 L106.7 -51.4 L102.5 -52.2 L98.4 -52.7 L94.3 -53.0 L90.2 -53.0 L86.2 -52.8 L82.2 -52.4 L78.3 -51.8 L74.5 -51.0 L70.7 -50.0 L67.1 -48.9 L63.5 -47.6 L60.0 -46.2 L56.6 -44.7 L53.3 -43.1 L50.1 -41.4 L46.9 -39.6 L43.9 -37.8 L40.9 -35.8 L38.0 -33.8 L35.1 -31.8 L32.3 -29.7 L29.6 -27.5 L27.0 -25.4 L24.3 -23.1 L21.8 -20.9 L19.2 -18.6 L16.8 -16.4 L14.3 -14.1 L11.9 -11.7 L9.5 -9.4 L7.1 -7.1 L4.7 -4.7 L2.4 -2.4 L0.0 -0.0Z"/>
+        <circle cx="-106" cy="0" r="3.5"/><circle cx="106" cy="0" r="3.5"/>
+      </svg>
+      <figcaption>(<var>x</var><sup>2</sup> + <var>y</var><sup>2</sup>)<sup>2</sup> = 2<var>a</var><sup>2</sup>(<var>x</var><sup>2</sup> − <var>y</var><sup>2</sup>)</figcaption>
+    </figure>
+
+    <a class="descarregar" href="instalar-equacoes.cmd" download>Descarregar o instalador para Windows</a>
+    <p class="versoes">Funciona com Microsoft 365 e com o Office 2016, 2019, 2021 e 2024.</p>
+
+    <h2>Instalar no Windows</h2>
+    <ol class="passos">
+      <li><strong>Faça duplo clique no ficheiro descarregado</strong>
+        Se o browser ou o Windows avisarem, escolha Manter, depois Mais informações e Executar mesmo assim.</li>
+      <li><strong>Feche o Word e volte a abri-lo</strong>
+        Abra um documento.</li>
+      <li class="chave"><strong><mark>Abra os Suplementos (Add-ins) e escolha Equações</mark></strong>
+        O painel não aparece sozinho: é preciso ir buscá-lo aqui.
+        <div class="onde">
+      <figure>
+        <figcaption>Microsoft 365</figcaption>
+        <div class="word" role="img" aria-label="No separador Base, carregue em Suplementos e escolha Equações.">
+          <div class="tabs"><span class="tab">Ficheiro</span><span class="tab on">Base</span><span class="tab">Inserir</span></div>
+          <div class="ribbon"><span class="addins"><i></i><i></i><i></i><i></i></span><b>Suplementos</b></div>
+          <div class="list"><img src="assets/icon-32.png" alt="" width="20" height="20"> Equações</div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Office 2016 a 2024</figcaption>
+        <div class="word" role="img" aria-label="No separador Inserir, carregue em Os Meus Suplementos e escolha Equações.">
+          <div class="tabs"><span class="tab">Ficheiro</span><span class="tab">Base</span><span class="tab on">Inserir</span></div>
+          <div class="ribbon"><span class="addins"><i></i><i></i><i></i><i></i></span><b>Os Meus Suplementos</b></div>
+          <div class="list"><img src="assets/icon-32.png" alt="" width="20" height="20"> Equações</div>
+        </div>
+      </figure>
+        </div>
+        <p class="versoes">Se não o vir logo, procure em "Suplementos de programador". Depois de o abrir, o botão
+          Escrever equação pode passar a aparecer no separador Base.</p></li>
+    </ol>
+
+    <h2>Word na web e Mac</h2>
+    <p><a href="manifest.xml" download>Descarregue o manifest.xml</a> e depois:</p>
+    <p><strong>Na web:</strong> Base, Suplementos, Mais Definições, Carregar o Meu Suplemento, e escolha o ficheiro.</p>
+    <p><strong>No Mac:</strong> copie o ficheiro para a pasta <code>wef</code> (o guia explica onde fica), reabra o Word
+      e abra Base, Suplementos, Equações.</p>
+
+    <footer>
+      <a href="https://github.com/franl08/lemniscata/blob/main/docs/guia-de-instalacao.pdf">Guia de instalação (PDF)</a>
+      <a href="desinstalar-equacoes.cmd" download>Desinstalador</a>
+      <a href="taskpane.html">Ver o painel no browser</a>
+      <a href="licencas.txt">Licenças</a>
+    </footer>
+  </main>
 </body>
 </html>
