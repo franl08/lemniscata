@@ -1,5 +1,5 @@
 ---
-title: "Equações para Word: como instalar"
+title: "Lemniscata, equações para Word: como instalar"
 lang: pt-PT
 ---
 
@@ -13,11 +13,11 @@ Siga os passos do **seu** Word (só um dos três). Os ficheiros estão em
 2. Faça duplo clique no ficheiro. Se o Windows mostrar um aviso, escolha **Executar**
    (ou **Mais informações** › **Executar mesmo assim**).
 3. Feche o Word, se estiver aberto, volte a abri-lo e abra um documento.
-4. **Abra os Suplementos (Add-ins) e escolha Equações.** O painel não aparece sozinho.
-    - Microsoft 365: separador **Base** › **Suplementos** › **Equações**.
-    - Office 2016 a 2024: separador **Inserir** › **Os Meus Suplementos** › **Equações**.
+4. **Abra os Suplementos (Add-ins) e escolha Lemniscata.** O painel não aparece sozinho.
+    - Microsoft 365: separador **Base** › **Suplementos** › **Lemniscata**.
+    - Office 2016 a 2024: separador **Inserir** › **Os Meus Suplementos** › **Lemniscata**.
 
-Se não vir **Equações**, procure em "Suplementos de programador".
+Se não vir **Lemniscata**, procure em "Suplementos de programador".
 
 ## Word na web
 
@@ -33,7 +33,7 @@ Se limpar os dados do browser, ou mudar de browser ou de computador, repita este
    `~/Library/Containers/com.microsoft.Word/Data/Documents/`
 2. Abra a pasta **wef** (se não existir, crie-a com esse nome) e copie para lá o **manifest.xml**.
 3. Feche o Word por completo, volte a abri-lo e abra um documento.
-4. **Base** › **Suplementos** › **Equações**.
+4. **Base** › **Suplementos** › **Lemniscata**.
 
 ## Como usar
 

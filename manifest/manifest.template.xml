@@ -5,10 +5,10 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>{{ID}}</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.1.0.0</Version>
   <ProviderName>Uso pessoal</ProviderName>
   <DefaultLocale>pt-PT</DefaultLocale>
-  <DisplayName DefaultValue="Equações"/>
+  <DisplayName DefaultValue="Lemniscata"/>
   <Description DefaultValue="Escreva fórmulas num painel e insira-as como equações do Word."/>
   <IconUrl DefaultValue="{{BASE_URL}}assets/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="{{BASE_URL}}assets/icon-64.png"/>
@@ -66,7 +66,7 @@
         <bt:Url id="Taskpane.Url" DefaultValue="{{BASE_URL}}taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="Group.Label" DefaultValue="Equações"/>
+        <bt:String id="Group.Label" DefaultValue="Lemniscata"/>
         <bt:String id="Button.Label" DefaultValue="Escrever equação"/>
       </bt:ShortStrings>
       <bt:LongStrings>
