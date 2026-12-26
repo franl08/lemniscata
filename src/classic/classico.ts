@@ -2,6 +2,8 @@
  * Modo simples, para o Office 2016 e 2019: LaTeX, botões e pré-visualização, sem editor visual.
  * É compilado para JavaScript antigo (scripts/build-classic.mjs), porque pode correr no motor do IE11.
  */
+// Todos os complementos para o IE11, antes de qualquer outro módulo (só os "detetados" não chegavam).
+import 'core-js/stable';
 import katex from 'katex';
 import { convertLatex } from '../math/convert.ts';
 import { insertEquation } from '../word/insert.ts';
@@ -21,6 +23,16 @@ function show(text: string, kind?: 'error' | 'success'): void {
   message.className = kind ? `message ${kind}` : 'message';
 }
 
+/** No IE11 um erro inesperado perdia-se sem aviso: aqui passa a aparecer no painel. */
+function convert(display: boolean): ReturnType<typeof convertLatex> {
+  try {
+    return convertLatex(latex.value, display, parseXml);
+  } catch (error) {
+    const e = error as Error & { stack?: string };
+    return { ok: false, message: `Não foi possível converter esta fórmula. ${e.message} ${(e.stack || '').slice(0, 400)}` };
+  }
+}
+
 function render(target: HTMLElement, source: string): void {
   try {
     katex.render(source, target, { displayMode: false, throwOnError: false });
@@ -38,7 +50,7 @@ function changed(): void {
       return show('');
     }
     render(preview, latex.value);
-    const result = convertLatex(latex.value, isDisplay(), parseXml);
+    const result = convert(isDisplay());
     show(result.ok ? '' : result.message, result.ok ? undefined : 'error');
   }, 400);
 }
@@ -88,7 +100,7 @@ function insert(): void {
   if (busy) return;
   window.clearTimeout(timer);
   const display = isDisplay();
-  const result = convertLatex(latex.value, display, parseXml);
+  const result = convert(display);
   if (!result.ok) return show(result.message, 'error');
   if (!wordReady) return show('A inserção só funciona dentro do Word.', 'error');
 

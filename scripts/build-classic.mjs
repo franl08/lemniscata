@@ -23,7 +23,7 @@ const bundle = await rollup({
       extensions,
       exclude: /node_modules[\\/]core-js/,
       presets: [
-        ['@babel/preset-env', { targets: 'ie 11', useBuiltIns: 'usage', corejs: '3', modules: false }],
+        ['@babel/preset-env', { targets: 'ie 11', modules: false }],
         '@babel/preset-typescript',
       ],
     }),
