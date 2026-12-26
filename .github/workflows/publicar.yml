@@ -38,3 +38,31 @@ jobs:
           path: dist
       - id: publicacao
         uses: actions/deploy-pages@v4
+
+  # Corre o instalador num Windows a sério, contra a página acabada de publicar.
+  instalador:
+    needs: publicar
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/make-manifest.mjs
+        env:
+          BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - name: Instalar, confirmar o registo e desinstalar
+        shell: pwsh
+        run: |
+          $ficheiro = "$env:LOCALAPPDATA\Lemniscata\manifest.xml"
+          $chave = 'HKCU:\Software\Microsoft\Office\16.0\WEF\Developer'
+          cmd /c "dist\instalar-equacoes.cmd < nul"
+          if ($LASTEXITCODE -ne 0) { throw 'a instalacao falhou' }
+          $id = ([xml](Get-Content $ficheiro -Raw -Encoding utf8)).OfficeApp.Id
+          $registado = (Get-ItemProperty $chave).$id
+          if ($registado -ne $ficheiro) { throw "registo errado: $registado" }
+          Write-Output "registado: $id -> $registado"
+          cmd /c "dist\desinstalar-equacoes.cmd < nul"
+          if ((Get-ItemProperty $chave).$id) { throw 'o registo nao foi removido' }
+          if (Test-Path "$env:LOCALAPPDATA\Lemniscata") { throw 'a pasta nao foi removida' }
+          Write-Output 'desinstalado'

@@ -9,8 +9,13 @@ A página é publicada pelo GitHub Actions a cada push para `main`.
 1. Uma única vez: **Settings → Pages → Source: GitHub Actions**.
 2. No separador **Actions**, confirmar que "Publicar no GitHub Pages" terminou bem (se falhou por as
    Pages ainda não estarem ligadas, usar **Re-run all jobs**).
-3. Descarregar [manifest.xml](https://franl08.github.io/lemniscata/manifest.xml).
-4. Enviar à outra pessoa esse `manifest.xml` e o [guia de instalação](docs/guia-de-instalacao.pdf).
+3. Enviar à outra pessoa o [guia de instalação](docs/guia-de-instalacao.pdf). Os ficheiros de que precisa
+   estão em https://franl08.github.io/lemniscata/.
+
+No Windows, o instalador guarda o manifesto em `%LOCALAPPDATA%\Lemniscata` e regista-o em
+`HKCU\Software\Microsoft\Office\16.0\WEF\Developer`, o mecanismo que as ferramentas de desenvolvimento
+da Microsoft usam. Não precisa de administrador. Se não servir num computador, resta o método oficial da
+[pasta partilhada](https://learn.microsoft.com/office/dev/add-ins/testing/create-a-network-shared-folder-catalog-for-task-pane-and-content-add-ins).
 
 As atualizações seguintes chegam sozinhas, em geral poucos minutos depois do push. Só é preciso
 reenviar o manifesto se ele mudar (nome, ícones, botão ou endereço).

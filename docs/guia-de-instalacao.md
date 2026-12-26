@@ -3,27 +3,24 @@ title: "Equações para Word: como instalar"
 lang: pt-PT
 ---
 
-Recebeu um ficheiro chamado **manifest.xml**. Guarde-o e siga os passos do **seu** Word (só um dos três).
-Precisa de Microsoft 365 e de ligação à Internet. Alguns nomes de menus podem variar um pouco.
-
-## Word na web (o mais simples)
-
-1. Abra um documento em [office.com](https://office.com).
-2. Separador **Base** › **Suplementos** › **Mais Definições**.
-3. Escolha **Carregar o Meu Suplemento**, procure o **manifest.xml** e carregue em **Carregar**.
-
-Se limpar os dados do browser, ou mudar de browser ou de computador, repita estes passos.
+Siga os passos do **seu** Word (só um dos três). Os ficheiros estão em
+<https://franl08.github.io/lemniscata/>. Precisa de Microsoft 365 e de ligação à Internet. Alguns nomes de menus podem variar um pouco.
 
 ## Word para Windows
 
-1. Crie a pasta `C:\SuplementosWord` e copie para lá o **manifest.xml**.
-2. Clique na pasta com o botão direito › **Propriedades** › **Partilha** › **Partilhar**. Confirme o seu próprio
-   utilizador e carregue em **Partilhar**. Copie o caminho de rede que aparece (começa por `\\`).
-3. No Word: **Ficheiro** › **Opções** › **Centro de Fidedignidade** › **Definições do Centro de Fidedignidade** ›
-   **Catálogos de Suplementos Fidedignos**.
-4. Cole o caminho em **URL do Catálogo**, carregue em **Adicionar catálogo**, assinale **Mostrar no Menu** e
-   confirme com **OK**. Feche e volte a abrir o Word.
-5. **Base** › **Suplementos** › **Avançadas** › **PASTA PARTILHADA** › **Equações** › **Adicionar**.
+1. Descarregue o **instalar-equacoes.cmd** (ou use o ficheiro que recebeu). Se o browser o bloquear, escolha **Manter**.
+2. Faça duplo clique no ficheiro. Se o Windows mostrar um aviso, escolha **Executar**
+   (ou **Mais informações** › **Executar mesmo assim**).
+3. Feche o Word, se estiver aberto, e volte a abri-lo. Se o botão **Escrever equação** não aparecer no
+   separador **Base**, procure **Equações** em **Base** › **Suplementos** (suplementos de programador).
+
+## Word na web
+
+1. Abra um documento em [office.com](https://office.com).
+2. Separador **Base** › **Suplementos** › **Mais Definições**.
+3. Escolha **Carregar o Meu Suplemento**, procure o ficheiro **manifest.xml** descarregado e carregue em **Carregar**.
+
+Se limpar os dados do browser, ou mudar de browser ou de computador, repita estes passos.
 
 ## Word para Mac
 
@@ -43,6 +40,6 @@ Se limpar os dados do browser, ou mudar de browser ou de computador, repita este
 A equação é uma equação normal do Word: pode clicar nela e alterá-la.
 As fórmulas ficam no seu computador e não são enviadas para nenhum servidor.
 
-**Se algo falhar:** feche e reabra o Word e confirme a ligação à Internet. Para remover o suplemento, no Mac
-apague o ficheiro da pasta **wef**; no Windows retire o catálogo (passo 3) e apague o conteúdo de
-`%LOCALAPPDATA%\Microsoft\Office\16.0\Wef`; na web limpe os dados do browser.
+**Se algo falhar:** feche e reabra o Word e confirme a ligação à Internet. **Para remover:** no Windows, execute o
+**desinstalar-equacoes.cmd** (se o botão continuar, apague o conteúdo de `%LOCALAPPDATA%\Microsoft\Office\16.0\Wef`);
+no Mac, apague o ficheiro da pasta **wef**; na web, limpe os dados do browser.
