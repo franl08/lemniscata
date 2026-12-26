@@ -4,10 +4,12 @@ import { buildPackage } from './ooxml.ts';
 export async function insertEquation(omml: string, display: boolean): Promise<void> {
   await Word.run(async (context) => {
     const selection = context.document.getSelection();
-    const paragraph = selection.paragraphs.getFirst();
+    // Só funções do WordApi 1.1, o único que o Office 2016 de volume tem.
+    const paragraphs = selection.paragraphs;
     selection.load('text');
-    paragraph.load('text');
+    paragraphs.load('text');
     await context.sync();
+    const paragraph = paragraphs.items[0];
 
     const emptyParagraph = paragraph.text.trim() === '';
     const ooxml = buildPackage(omml, { display, trailingSpace: !display && emptyParagraph });

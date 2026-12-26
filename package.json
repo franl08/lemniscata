@@ -5,19 +5,30 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/make-manifest.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/build-classic.mjs && node scripts/make-manifest.mjs",
     "icons": "node scripts/make-icons.mjs",
     "test:ui": "node tests/ui.mjs",
     "test:docx": "node tests/make-docx.mjs"
   },
   "dependencies": {
+    "katex": "^0.16.47",
     "mathlive": "^0.111.4",
     "temml": "^0.14.1"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
+    "@babel/preset-typescript": "^7.29.17",
+    "@rollup/plugin-babel": "^7.2.1",
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-terser": "^1.1.0",
     "@types/office-js": "^1.0.618",
     "@xmldom/xmldom": "^0.9.12",
+    "acorn": "^8.19.2",
+    "core-js": "^3.52.0",
     "jszip": "^3.10.2",
+    "rollup": "^4.71.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   },

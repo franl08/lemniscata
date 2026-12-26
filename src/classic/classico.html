@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equações</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="classico.css">
+</head>
+<body>
+  <div class="page">
+    <p id="host-notice" class="notice" style="display: none"></p>
+
+    <label class="label" for="latex">Fórmula (LaTeX)</label>
+    <textarea id="latex" rows="4" spellcheck="false" placeholder="Use os botões ou escreva LaTeX, por exemplo \frac{a}{b}"></textarea>
+
+    <div id="palette"></div>
+
+    <span class="label">Pré-visualização</span>
+    <div id="preview" class="preview"></div>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <p class="options">
+      <label><input type="radio" name="mode" value="inline" checked> Em linha</label>
+      <label><input type="radio" name="mode" id="mode-display" value="display"> Em destaque</label>
+      <label class="wide"><input type="checkbox" id="clear-after" checked> Limpar depois de inserir</label>
+    </p>
+
+    <p>
+      <button type="button" id="insert" class="primary">Inserir no documento</button>
+      <button type="button" id="clear">Limpar</button>
+    </p>
+    <p><a href="#" id="full-mode" style="display: none">Usar o editor visual</a></p>
+  </div>
+  <script src="classico.js"></script>
+</body>
+</html>

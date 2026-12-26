@@ -20,6 +20,20 @@ da Microsoft usam. Não precisa de administrador. Se não servir num computador,
 As atualizações seguintes chegam sozinhas, em geral poucos minutos depois do push. Só é preciso
 reenviar o manifesto se ele mudar (nome, ícones, botão ou endereço).
 
+## Versões do Word
+
+| Versão | Painel | Como se abre |
+| --- | --- | --- |
+| Microsoft 365, 2021, 2024, web, Mac | editor visual | botão no friso |
+| 2016/2019 de retalho | editor visual com o WebView2 instalado; senão, modo simples | botão no friso |
+| 2016/2019 de volume | modo simples | Inserir › Os Meus Suplementos |
+
+O painel deteta o motor sozinho (`taskpane.html` passa para `classico.html`), e também se pode escolher o
+modo simples numa ligação ao fundo do painel. Base: documentação da Microsoft sobre
+[webviews](https://learn.microsoft.com/office/dev/add-ins/concepts/browsers-used-by-office-web-add-ins) e
+[requirement sets](https://learn.microsoft.com/javascript/api/requirement-sets/common/add-in-commands-requirement-sets).
+O motor do IE11 é testado no GitHub Actions; nenhuma versão do Word foi testada automaticamente.
+
 ## Desenvolvimento
 
 Precisa de Node 22.18 ou mais recente.

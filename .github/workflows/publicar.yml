@@ -15,7 +15,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # O Office 2016/2019 pode usar o motor do Internet Explorer: testa-se antes de publicar.
+  ie11:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: ./tests/ie11/correr.ps1
+        shell: powershell
+
   publicar:
+    needs: ie11
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Equações</title>
+  <script>
+    // O Office 2016 e 2019 podem usar o motor do Internet Explorer ou do Edge antigo, onde o editor
+    // visual não funciona. Corre antes de tudo o resto, por isso em JavaScript antigo.
+    (function () {
+      var antigo = !window.customElements || !('noModule' in document.createElement('script'));
+      var escolhido = false;
+      try { escolhido = localStorage.getItem('modo') === 'simples'; } catch (e) {}
+      if (antigo || escolhido) location.replace('classico.html' + location.search + location.hash);
+    })();
+  </script>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <link rel="stylesheet" href="./taskpane.css">
 </head>
@@ -33,6 +43,7 @@
       <button type="button" id="insert" class="primary" title="Ctrl+Enter">Inserir no documento</button>
       <button type="button" id="clear">Limpar</button>
     </div>
+    <p class="mode-switch"><button type="button" id="simple-mode" class="link">Usar o modo simples</button></p>
   </main>
   <script type="module" src="./taskpane.ts"></script>
 </body>

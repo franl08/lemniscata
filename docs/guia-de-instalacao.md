@@ -4,15 +4,18 @@ lang: pt-PT
 ---
 
 Siga os passos do **seu** Word (só um dos três). Os ficheiros estão em
-<https://franl08.github.io/lemniscata/>. Precisa de Microsoft 365 e de ligação à Internet. Alguns nomes de menus podem variar um pouco.
+<https://franl08.github.io/lemniscata/>. Funciona com Microsoft 365 e com o Office 2016, 2019, 2021 ou 2024.
+É preciso ligação à Internet. Alguns nomes de menus podem variar um pouco.
 
 ## Word para Windows
 
 1. Descarregue o **instalar-equacoes.cmd** (ou use o ficheiro que recebeu). Se o browser o bloquear, escolha **Manter**.
 2. Faça duplo clique no ficheiro. Se o Windows mostrar um aviso, escolha **Executar**
    (ou **Mais informações** › **Executar mesmo assim**).
-3. Feche o Word, se estiver aberto, e volte a abri-lo. Se o botão **Escrever equação** não aparecer no
-   separador **Base**, procure **Equações** em **Base** › **Suplementos** (suplementos de programador).
+3. Feche o Word, se estiver aberto, e volte a abri-lo.
+
+**Se o botão Escrever equação não aparecer** (normal no Office 2016 e 2019 de empresas e escolas), abra o painel em
+**Inserir** › **Os Meus Suplementos** › **Equações** (pode estar em "Suplementos de programador").
 
 ## Word na web
 
@@ -34,7 +37,8 @@ Se limpar os dados do browser, ou mudar de browser ou de computador, repita este
 
 1. Clique no documento, onde quer a equação.
 2. Separador **Base** › **Escrever equação**.
-3. Escreva a fórmula no editor, use os botões, ou cole LaTeX.
+3. Escreva a fórmula no editor, use os botões, ou cole LaTeX. Em versões antigas do Office aparece o **modo
+   simples**: botões e LaTeX, com pré-visualização por baixo.
 4. Escolha **Em linha** ou **Em destaque** e carregue em **Inserir no documento** (ou Ctrl+Enter).
 
 A equação é uma equação normal do Word: pode clicar nela e alterá-la.

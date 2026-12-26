@@ -104,6 +104,15 @@ for (const group of GROUPS) {
   $('palette').append(details);
 }
 
+$('simple-mode').addEventListener('click', () => {
+  try {
+    localStorage.setItem('modo', 'simples');
+  } catch {
+    /* sem armazenamento, muda só desta vez */
+  }
+  location.href = `classico.html${location.search}${location.hash}`;
+});
+
 // ── Inserir e limpar ──
 
 let wordReady = false;

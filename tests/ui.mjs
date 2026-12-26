@@ -22,7 +22,7 @@ const range = (where) => ({
   load() {},
   select() {},
   insertOoxml(ooxml) { if (window.failInsert) window.pendingError = true; else calls.push({ where, ooxml }); return range(where); },
-  paragraphs: { getFirst: () => ({ get text() { return window.paragraphText; }, load() {}, insertParagraph: () => range('new-paragraph') }) },
+  paragraphs: { load() {}, items: [{ get text() { return window.paragraphText; }, insertParagraph: () => range('new-paragraph') }] },
 });
 window.Word = { run: async (fn) => fn({
   document: { getSelection: () => range('selection') },
@@ -234,6 +234,36 @@ try {
     assert.ok(button.y + button.height <= keyboardTop, `${button.y + button.height} > ${keyboardTop}`);
     await page.evaluate(() => window.mathVirtualKeyboard.hide());
     await page.evaluate(() => window.scrollTo(0, 0));
+  });
+
+  await check('modo simples: escolhe-se, insere o mesmo XML e volta-se atrás', async () => {
+    await reset();
+    await page.getByRole('button', { name: 'Usar o modo simples' }).click();
+    await page.waitForURL('**/classico.html*');
+    await page.locator('#palette button').first().waitFor();
+    for (const [name, source] of Object.entries(FORMULAS)) {
+      await page.evaluate(() => { window.calls = []; });
+      await latex.fill(source);
+      await insert();
+      await page.waitForFunction(() => window.calls.length === 1);
+      const expected = buildPackage(convertLatex(source, false, parseXml).omml, { display: false, trailingSpace: true });
+      assert.equal((await calls())[0].ooxml, expected, name);
+    }
+    await latex.fill('');
+    await page.getByRole('button', { name: 'Fração' }).click();
+    await page.keyboard.type('a');
+    assert.equal(await latex.inputValue(), '\\frac{a}{}');
+    await page.locator('#preview .katex').waitFor(); // a pré-visualização espera um instante
+    await page.evaluate(() => { window.calls = []; });
+    await insert();
+    assert.equal((await calls()).length, 0);
+    assert.match(await message.textContent(), /por preencher/);
+    // A escolha fica guardada até se voltar ao editor visual.
+    await page.goto(base + 'taskpane.html');
+    await page.waitForURL('**/classico.html*');
+    await page.getByRole('link', { name: 'Usar o editor visual' }).click();
+    await page.waitForURL('**/taskpane.html*');
+    await page.locator('#palette button').first().waitFor();
   });
 
   await check('o painel só contacta o seu próprio endereço e o office.js', async () => {

@@ -1,0 +1,20 @@
+/* Sem variáveis nem grelhas CSS: tem de funcionar no Internet Explorer 11. */
+body { margin: 0; font-family: "Segoe UI", sans-serif; font-size: 14px; color: #201f1e; background: #fff; }
+.page { padding: 12px; max-width: 560px; margin: 0 auto; }
+.label { display: block; font-weight: 600; margin: 0 0 4px; }
+textarea { box-sizing: border-box; width: 100%; padding: 8px; font: 13px/1.4 Consolas, monospace; border: 1px solid #c8c6c4; }
+#palette { margin: 8px 0 12px; }
+.group-title { margin: 8px 0 4px; color: #605e5c; }
+button { font: inherit; color: inherit; background: #fff; border: 1px solid #c8c6c4; padding: 7px 14px; cursor: pointer; }
+button:hover { background: #f3f2f1; }
+#palette button { min-width: 46px; height: 46px; margin: 0 4px 4px 0; padding: 2px 8px; vertical-align: top; }
+button.primary { background: #185abd; border-color: #185abd; color: #fff; font-weight: 600; }
+button.primary:hover { background: #0f4799; }
+.preview { min-height: 48px; padding: 4px 8px; border: 1px dashed #c8c6c4; overflow: auto; }
+.message { min-height: 2.6em; margin: 6px 0; color: #605e5c; }
+.message.error { color: #a4262c; }
+.message.success { color: #0b6a0b; }
+.notice { background: #fff4ce; padding: 8px; }
+.options label { margin-right: 16px; }
+.options label.wide { display: block; margin-top: 6px; }
+a { color: #185abd; }
